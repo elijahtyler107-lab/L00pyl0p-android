@@ -1,0 +1,59 @@
+name: Build Basalt Native Libraries
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-release:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Android NDK r28b
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28b
+          add-to-path: true
+
+      - name: Build native library (release)
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_NDK_HOME"
+          make -C native MODE=release ARM_ENGINE=744 ARM_FULL=1 -j4
+
+      - name: Upload release .so
+        uses: actions/upload-artifact@v4
+        with:
+          name: libbasalt-744-full-release
+          path: native/libbasalt-744-full.so
+          if-no-files-found: error
+
+  build-development:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Android NDK r28b
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28b
+          add-to-path: true
+
+      - name: Build native library (development)
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_NDK_HOME"
+          make -C native MODE=development ARM_ENGINE=744 ARM_FULL=1 -j4
+
+      - name: Upload development .so
+        uses: actions/upload-artifact@v4
+        with:
+          name: libbasalt-744-full-development
+          path: native/libbasalt-744-full.so
+          if-no-files-found: error
