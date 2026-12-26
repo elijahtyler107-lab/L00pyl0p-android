@@ -1,6 +1,6 @@
-      - name: Upload development .so
-        uses: actions/upload-artifact@v4
-        with:
-          name: libbasalt-744-full-development
-          path: native/libbasalt-744-full-dev.so
-          if-no-files-found: error
+      - name: Setup Android NDK r28b
+  uses: nttld/setup-ndk@v1
+  with:
+    ndk-version: r28b
+    add-to-path: true
+    if-no-files-found: error
