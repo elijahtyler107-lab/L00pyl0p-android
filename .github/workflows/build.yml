@@ -2,5 +2,5 @@
         uses: actions/upload-artifact@v4
         with:
           name: libbasalt-744-full-development
-          path: native/libbasalt-744-full-dev.so
+          path: native/*.so
           if-no-files-found: error
